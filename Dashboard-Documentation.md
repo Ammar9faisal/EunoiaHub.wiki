@@ -1,98 +1,112 @@
 # Overview
 
-The Dashboard page serves as the main hub for users, offering a personalized experience with various features such as a daily quote, mindful check-in, wellness bot, and user statistics. The page is designed using React, styled with CSS, and integrated with Recharts for data visualization.
+The Dashboard page serves as the main hub for users, offering a distinct experience with unique features such as dynamic daily quotes, mindful check-in,  AI powered wellness bot, and user statistics. The page is built using React, styled with CSS, and it leverages Recharts for data visualization.
 
 ## Features
 
 ### 1. Sidebar Navigation
 
-Implemented as a separate component (Sidebar.jsx).
+Component: `Sidebar.jsx`
 
-Provides access to different sections of the wellness application.
+Purpose: Provide navigation to different sections of the wellness app.
+
+Behavior: Uses: `useNavigate` and `useState` for active state of icon selection
 
 ### 2. Welcome Message
 
-Dynamically displays a personalized greeting: Welcome back, {username}!.
+Displays `Welcome back {username}!`
 
-Username is fetched from stubData.userProfile.username.
+Data source for username: `stubData.userProfile.username`
 
 ### 3. Daily Inspirational Quote
 
-Quotes are imported from quotesList.js.
+Source: `quotesList.js` (array of quote objects)
 
-A random quote is displayed each time the page loads.
+Behavior: Randomly selects and displays a quote on page load using `useEffect`.
 
 ### 4. Mindful Check-in Chart
 
-Uses Recharts to visualize the Daily Wellness Index.
+Library: Recharts
 
-Data sourced from stubData.wellnessIndexDaily.data.
+Data source: `stubData.wellnessIndexDaily.data`
 
-Displays user progress over time.
+Visualizes: Daily Wellness Index as a line chart with custom X/Y axes.
 
 ### 5. Interactive Dashboard Cards
 
-Mindful Check-in: Redirects the user to the survey page.
+Mindful Check-in: Redirects to `/survey`.
 
-Wellness Bot: Toggles an interactive chatbot for guidance.
+Wellness Bot: Toggles the chatbot visibility
 
-Cards are styled with interactive hover effects.
+Styling: Hover effects via CSS (defined in `dashboard.css`).
 
 ### 6. Chatbot Integration
 
-The chatbot is embedded in the dashboard as ChatBot.jsx.
+Component: `ChatBot.jsx`
 
-Users can toggle it using a button (toggleChat function).
+Toggle: Controlled by `toggleChat` function.
 
 Components & Code Structure
 
 ## Main Files:
 
-dashboard.jsx: Contains the main logic and UI structure.
+`dashboard.jsx`: Core logic and UI structure for the dashboard
 
-dashboard.css: Styles the dashboard with flexbox and grid layouts.
+`dashboard.css`: Flexbox and grid-based styling
 
-quotesList.js: Stores an array of inspirational quotes.
+`quotesList.js`: Stores an array of objects `{ quote, author, date }`.
 
-stubdata.js: Mock data for user profile and wellness tracking.
+`stubdata.js`: Mock data for user profile and wellness metrics.
 
 ## Component Breakdown:
 
 ### DashboardCard Component
 
-Used to create interactive sections in the dashboard.
+Purpose: Reusable card for interactive sections on the Dashboard.
 
-function DashboardCard({ title, description, image, bgColor, onClick }) 
+Example:
+```javascript
+<DashboardCard
+  title="Mindful Check-in"
+  description="Complete your daily check-in now"
+  image={mindfulPic}
+  bgColor="dashboard-card"
+  onClick={() => navigate('/survey')}
+/>```
 
-### Badge Component
+### Badge
 
-Displays achievements and motivational elements.
+Purpose: Display achievements/motivational icons
 
+Layout:
+```javascript
 function Badge({ icon, color }) {
-  return (
-    <div className={`badge ${color}`}>
-      {typeof icon === 'string' ? <span className="text-xl font-semibold">{icon}</span> : icon}
-    </div>
-  );
 }
+```
 
-### Navigation & Routing
+### Header
 
-Implemented with React Router (useNavigate hook).
+Purpose: Top bar with search and user actions.
 
-Navigation examples:
+Components: `Search, Bell, User icons from lucide-react`.
 
+### Navigation/Routing:
+
+Library: React Router (`useNavigate` hook)
+
+Examples:
+```javascript
 onClick={() => navigate('/survey')}  // Redirects to the survey page
 onClick={() => toggleChat()}  // Opens chatbot
-
+```
 ### Technologies Used
 
-React for UI development.
+React: UI development.
 
-CSS for styling.
+CSS: Custom styling and grid.
 
-Recharts for data visualization.
+Recharts: Data visualization (`LineChart`, `Line`, `XAxis`, `YAxis`).
 
-React Router for navigation.
+React Router: Navigation between pages.
 
-Lucide-React icons for UI enhancements.
+Lucide-React: Icons (`Rocket`, `Brain`, `Bot`).
