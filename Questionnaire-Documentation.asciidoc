@@ -1,0 +1,60 @@
+# Eunoia Hub - Questionnaire System Documentation
+
+The **Questionnaire System** helps users assess **Anxiety, Addiction, or Depression** through a structured set of questions.  
+Users can either take the survey or navigate directly to a category.
+
+---
+
+## Key Files
+The questionnaire system consists of the following files:
+
+- **`Questionnaire.jsx`** – Handles UI, dynamically renders questions, and manages navigation.
+- **`questionnaireService.js`** – Controls logic, local storage, and user progress.
+- **`Question.css`** – Styles question pages, buttons, and progress indicators.
+- **`QResults.css`** – Styles the results page, including buttons and gradient text.
+
+---
+
+## Component Breakdown
+
+### 1. `Questionnaire.jsx` (UI & Navigation)
+- **Intro Page** – Lets users choose a category or start the survey.
+- **Question Pages** – Displays questions dynamically instead of separate files.
+- **Results Page** – Analyzes responses and provides color-coded feedback.
+
+### 2. `questionnaireService.js` (Logic & State)
+- Manages questions, answers, and progress tracking.
+- Stores responses in local storage.
+- Controls navigation and determines final results.
+
+### 3. `Question.css` (Survey UI Styling)
+- **Buttons** – Hover effects, disabled states.
+- **Progress Bar** – Tracks user progress.
+- **Animations** – Smooth transitions between pages.
+
+### 4. `QResults.css` (Results Page Styling)
+- Ensures buttons remain visible and clickable.
+- **Gradient Text Highlights**:  
+  - **Anxiety** (Green)  
+  - **Addiction** (Purple)  
+  - **Depression** (Orange)  
+- Fixes layering issues for buttons and background.
+
+---
+
+## How It Works
+
+### Navigation Flow
+
+#### 1. Intro Page (`currentQuestion = -1`)
+- Users select **"Anxiety," "Addiction," "Depression,"** or **"Take Survey"**.
+- Selecting a category redirects to the **Dashboard**, while **"Take Survey"** starts at **Question 1**.
+
+#### 2. Survey Questions (`currentQuestion = 0 to n`)
+- Users must select an answer before clicking **Next**.
+- Progress bar visually tracks survey completion.
+
+#### 3. Results Page (`currentQuestion = questions.length`)
+- Displays results based on majority answers.
+- Provides color-coded category feedback.
+- Buttons allow users to **Redo the Survey** or go to the **Dashboard**.
