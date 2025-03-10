@@ -16,7 +16,7 @@ Behavior: Uses: `useNavigate` and `useState` for active state of icon selection
 
 Displays `Welcome back {username}!`
 
-Data source for username: `stubData.userProfile.username`
+Data source for username: `stubData.userProfile.username` (updated to use real data)
 
 ### 3. Daily Inspirational Quote
 
@@ -73,16 +73,6 @@ Example:
   bgColor="dashboard-card"
   onClick={() => navigate('/survey')}
 />```
-
-### Badge
-
-Purpose: Display achievements/motivational icons
-
-Layout:
-```javascript
-function Badge({ icon, color }) {
-}
-```
 
 ### Header
 
