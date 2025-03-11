@@ -20,8 +20,8 @@ Example:
   onClick={() => handleButtonClick('blog') || navigate("/blog")}
 >
   <Logs className="sidebar-icon" color="white"/> 
-</button>```
-
+</button>
+```
 ##Latest Blog Post
 
 Feature: Displays the most recent blog post on page load.
