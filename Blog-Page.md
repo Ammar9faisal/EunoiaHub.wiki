@@ -1,5 +1,3 @@
-# Blog Page Wiki
-
 ## Overview
 
 The Blog Page provides users with a dedicated space to read monthly blog posts. It dynamically fetches blog posts from a JSON file, allowing users to access both the latest post and previous entries.
@@ -22,7 +20,7 @@ Example:
   onClick={() => handleButtonClick('blog') || navigate("/blog")}
 >
   <Logs className="sidebar-icon" color="white"/> 
-</button>
+</button>```
 
 ##Latest Blog Post
 
@@ -32,7 +30,7 @@ Behavior: Uses useEffect to fetch blog data and set the latest post as default.
 
 Example:
 
-useEffect(() => {
+```useEffect(() => {
   fetch("/BlogPosts.json")
     .then((response) => response.json())
     .then((data) => {
@@ -40,7 +38,7 @@ useEffect(() => {
       setSelectedPost(data[0]); // Default to the latest post
     })
     .catch((error) => console.error("Error fetching posts:", error));
-}, []);
+}, []);```
 
 ##Previous Blog Posts List
 
@@ -49,13 +47,13 @@ Behavior: Clicking on a post updates the displayed content.
 
 Example:
 
-<ul>
+```<ul>
   {posts.slice(1).map((post, index) => (
     <li key={index} onClick={() => setSelectedPost(post)}>
       {post.title} - {post.date}
     </li>
   ))}
-</ul>
+</ul>```
 
 "View Latest Post" Button
 Feature: If a user is viewing an older blog post, a button appears to navigate back to the latest post.
@@ -63,11 +61,11 @@ Behavior: Clicking the button updates the displayed post to the newest entry.
 
 Example:
 
-{selectedPost && selectedPost !== posts[0] && (
+```{selectedPost && selectedPost !== posts[0] && (
   <button className="latest-post-btn" onClick={() => setSelectedPost(posts[0])}>
     View Latest Post
   </button>
-)}
+)}```
 
 ##Components & Code Structure
 Main Files:
@@ -84,13 +82,13 @@ Purpose: Displays the content of a single blog post.
 
 Example:
 
-const BlogPost = ({ post }) => (
+```const BlogPost = ({ post }) => (
   <div className="blog-post">
     <h2>{post.title}</h2>
     <p>{post.date}</p>
     <p>{post.content}</p>
   </div>
-);
+);```
 
 ##Sidebar Integration
 
@@ -98,14 +96,14 @@ Purpose: Enables navigation to the blog page.
 
 Example:
 
-import Sidebar from '../components/Sidebar.jsx';
+```import Sidebar from '../components/Sidebar.jsx';
 
 <div className="blog-container">
   <Sidebar />
   <div className="blog-content">
     <h1>Monthly Blog</h1>
   </div>
-</div>
+</div>```
 
 ##Navigation/Routing
 
@@ -113,8 +111,8 @@ Library Used: React Router (useNavigate hook).
 
 Examples:
 
-onClick={() => navigate('/blog')}  // Redirects to the Blog Page
-onClick={() => setSelectedPost(post)}  // Loads a specific blog post
+```onClick={() => navigate('/blog')}  // Redirects to the Blog Page
+onClick={() => setSelectedPost(post)}  // Loads a specific blog post```
 
 Technologies Used
 
