@@ -38,7 +38,8 @@ Example:
       setSelectedPost(data[0]); // Default to the latest post
     })
     .catch((error) => console.error("Error fetching posts:", error));
-}, []);```
+}, []);
+```
 
 ##Previous Blog Posts List
 
@@ -65,7 +66,8 @@ Example:
   <button className="latest-post-btn" onClick={() => setSelectedPost(posts[0])}>
     View Latest Post
   </button>
-)}```
+)}
+```
 
 ##Components & Code Structure
 Main Files:
@@ -88,7 +90,8 @@ Example:
     <p>{post.date}</p>
     <p>{post.content}</p>
   </div>
-);```
+);
+```
 
 ##Sidebar Integration
 
@@ -103,7 +106,8 @@ Example:
   <div className="blog-content">
     <h1>Monthly Blog</h1>
   </div>
-</div>```
+</div>
+```
 
 ##Navigation/Routing
 
@@ -112,7 +116,8 @@ Library Used: React Router (useNavigate hook).
 Examples:
 
 ```onClick={() => navigate('/blog')}  // Redirects to the Blog Page
-onClick={() => setSelectedPost(post)}  // Loads a specific blog post```
+onClick={() => setSelectedPost(post)}  // Loads a specific blog post
+```
 
 Technologies Used
 
