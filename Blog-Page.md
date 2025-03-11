@@ -22,7 +22,7 @@ Example:
   <Logs className="sidebar-icon" color="white"/> 
 </button>
 ```
-##Latest Blog Post
+### 2. Latest Blog Post
 
 Feature: Displays the most recent blog post on page load.
 Data Source: BlogPosts.json (array of { title, date, content } objects).
@@ -41,7 +41,7 @@ Example:
 }, []);
 ```
 
-##Previous Blog Posts List
+### 3. Previous Blog Posts List
 
 Feature: Displays a list of previous blog posts that users can select.
 Behavior: Clicking on a post updates the displayed content.
@@ -69,7 +69,7 @@ Example:
 )}
 ```
 
-##Components & Code Structure
+### 4. Components & Code Structure
 Main Files:
 
     BlogPage.jsx → Handles blog fetching and UI rendering.
@@ -77,7 +77,6 @@ Main Files:
     BlogStyle.css → CSS styles for blog layout and elements.
     BlogPosts.json → Stores blog post data (array format).
 
-Component Breakdown
 BlogPost Component
 
 Purpose: Displays the content of a single blog post.
@@ -93,7 +92,7 @@ Example:
 );
 ```
 
-##Sidebar Integration
+### 5. Sidebar Integration
 
 Purpose: Enables navigation to the blog page.
 
@@ -109,7 +108,7 @@ Example:
 </div>
 ```
 
-##Navigation/Routing
+### 6. Navigation/Routing
 
 Library Used: React Router (useNavigate hook).
 
@@ -119,7 +118,7 @@ Examples:
 onClick={() => setSelectedPost(post)}  // Loads a specific blog post
 ```
 
-Technologies Used
+### 7. Technologies Used
 
    React → UI development
    CSS → Custom styling and grid layout
