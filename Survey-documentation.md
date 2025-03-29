@@ -1,19 +1,19 @@
-Survey class documentation:
+# Survey class
 
 The Survey component provides an interactive wellness check-in for users. It is related to user story-Daily Questions. It allows users to rate their daily happiness on a scale from 1 to 10 and track their mental well-being over time. The component manages user responses, progress tracking, and navigation between different survey pages.
 
-Key Files:
+# Key Files:
 • Survey.jxs = Main survey component
 • Survey.css = Style sheet for survey UI
 • /services/surveyService.js = handles the logic for survey and navigation functions
 • /stubdata.js = stores temporary data for testing
 • ../assets/Purple.png = Background image for survey
-Component Breakdown:
--State Variables
+# Component Breakdown:
+## State Variables
 * currentPage: Tracks the current step in the survey (0 = intro, 1-7 = questions, 8 = completion page).
 * responses: Stores user-selected answers in an object format {questionNumber: rating}.
 * showWarning: Displays a warning message when no answer is selected before proceeding.
--Functions 
+## Functions 
 * handleNext(currentPage, responses, setResponses, setCurrentPage, navigate)
 Moves to the next survey question or the completion page. Checks if a response is selected before proceeding. If the last question is reached, it finalizes the survey.
 * handleBack(currentPage, setCurrentPage)
@@ -27,7 +27,7 @@ Displays a progress bar with 7 steps representing each question. Highlights the 
 * renderScale()
 Displays a 1-10 scale for users to select a response. Includes emojis to visually represent the rating spectrum.
 
--Logic
+## Logic
 * Progress Bar
 Displays progress across the 7 survey questions. Highlights the current question with an active-dash style.
 * Survey Scale
@@ -42,7 +42,7 @@ Uses the happinessIndex function to calculate the average response. Updates stub
 6-7: Neutral response, encouraging continuation.
 ≥ 8: Positive reinforcement for good well-being.
 
-Usage
+# Usage
 1. The user starts at the welcome page (currentPage === 0).
 2. They progress through 7 questions and selecting ratings.
 3. Upon completing the survey, an average happiness index is calculated.
