@@ -24,10 +24,6 @@ The habit tracker consists of the following core files:
 - **Add Habit Input** – Users can add custom habit names to track.
 - **Reset Button** – Only enabled when all habits have a log for all 7 days. Resets all logs for a new week.
 - **Error Handling** – Displays a tooltip and warning when reset requirements aren't met.
-- **State Management**:
-  - `habits[]` – List of all tracked habits.
-  - `newHabit` – Input value for adding a new habit.
-  - `errorMessage` – Shows error if trying to reset prematurely.
 
 ### 2. `HabitCard.jsx` (Habit Display & Interaction)
 - **Habit Title** – Displays the habit name.
